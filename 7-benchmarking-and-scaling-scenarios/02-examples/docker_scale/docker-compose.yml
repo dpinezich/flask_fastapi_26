@@ -1,0 +1,23 @@
+services:
+  app:
+    build: .
+    deploy:
+      replicas: 3
+    expose:
+      - "8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/livez')"]
+      interval: 10s
+      timeout: 2s
+      retries: 3
+
+  nginx:
+    # open-source Nginx supports "server … resolve" in upstream from 1.27.3 (see nginx.conf)
+    image: nginx:1.28-alpine
+    depends_on:
+      - app
+    ports:
+      # host port 5610 (scheme chapter 7 → 56xx); inside the container Nginx listens on 80
+      - "127.0.0.1:5610:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro

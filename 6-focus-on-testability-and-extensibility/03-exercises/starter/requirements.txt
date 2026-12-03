@@ -1,0 +1,5 @@
+# Keep the ranges in sync with the root requirements.txt (no downgrade in the course venv!)
+fastapi>=0.139.0,<0.140
+httpx>=0.28.0,<0.29
+pytest>=9.0.0,<10
+respx>=0.23.0,<0.24
